@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import { ClientRouter } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
 interface Props {
 	description?: string;
 	heading?: string;
@@ -11,6 +12,8 @@ interface Props {
 
 const { description, heading, subtitle, backHref, backLabel = '返回首页' } = Astro.props;
 const siteTitle = '欲求生富贵，需下死工夫';
+// 全站访问统计: 设为 false 后重新部署即可停用.
+const analyticsEnabled = import.meta.env.PROD;
 // 全站 Live2D 开关: 改为 true 并重新构建即可恢复.
 const live2dEnabled = false;
 const Live2D = live2dEnabled ? (await import('../components/Live2D.astro')).default : null;
@@ -45,6 +48,7 @@ const Live2D = live2dEnabled ? (await import('../components/Live2D.astro')).defa
 			)}
 			{Live2D && <Live2D />}
 		</div>
+		{analyticsEnabled && <Analytics />}
 	</body>
 </html>
 
